@@ -9,7 +9,7 @@ export const SITE = {
   adminEmail: "pat@patautomates.com",
   owner: "Patrick Holmes",
   description:
-    "Prompts, tools and AI breakdowns from Pat, plus promotion, partnerships and AI consulting.",
+    "Prompts, tools and AI breakdowns from Pat, plus AI audits and AI automation systems for your business.",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/patautomates/" },
     { label: "TikTok", href: "https://www.tiktok.com/@patautomates" },
@@ -24,45 +24,43 @@ export const MAX_FILES = 6;
 export const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
 export const INQUIRY_KINDS = {
-  promotion: {
-    label: "Promotion and partnerships",
-    short: "Promotion",
-    blurb: "Get your AI tool or product in front of an audience that uses AI every day.",
-    points: [
-      "Sponsored breakdowns on this site",
-      "Short videos on Instagram and TikTok",
-      "Honest tool tests and reviews",
-      "I only promote tools I'd actually use",
-    ],
-    msg: "What would you like to promote?",
-    biz: "Brand or company",
-  },
   consulting: {
     label: "AI consulting",
     short: "Consulting",
-    blurb: "Pick the right tools, build prompts and automate real workflows.",
+    blurb: "I start with an AI audit of how your business runs, then build AI automation systems that take the repetitive work off your plate.",
     points: [
-      "Custom prompt libraries for your team",
-      "AI tool audits and recommendations",
-      "Workflow automation setup",
-      "1:1 AI coaching sessions",
+      "AI audit: a clear plan for where AI saves you time",
+      "AI automation systems, built and set up for you",
+      "Prompt libraries for your team",
+      "1:1 AI coaching",
     ],
-    msg: "What do you need help with?",
+    msg: "Tell me about your business and what you'd like to automate",
     biz: "Company (optional)",
   },
+  // Promotion used to be its own type. It now sits here with partnerships and general questions.
   general: {
-    label: "General inquiry",
-    short: "General",
-    blurb: "Questions, collabs, press, or anything else.",
-    points: ["Questions about a breakdown or prompt", "Collabs and guest appearances", "Press and interviews"],
-    msg: "Your message",
-    biz: "Company (optional)",
+    label: "Promotion, partnerships and general inquiries",
+    short: "Promotion & general",
+    blurb: "Promote your AI tool, team up on something, or just ask a question. I only promote tools I'd actually use.",
+    points: [
+      "Sponsored breakdowns and short videos",
+      "Honest tool tests and reviews",
+      "Collabs, press and guest appearances",
+      "Questions about a breakdown or prompt",
+    ],
+    msg: "What's it about?",
+    biz: "Brand or company (optional)",
   },
 } as const;
 export type InquiryKind = keyof typeof INQUIRY_KINDS;
-export const INQUIRY_ORDER: InquiryKind[] = ["promotion", "consulting", "general"];
-export const BUDGETS = ["Not sure yet", "Under $500", "$500 to $2,000", "$2,000 to $5,000", "$5,000+"] as const;
+export const INQUIRY_ORDER: InquiryKind[] = ["consulting", "general"];
 
 export function isInquiryKind(v: unknown): v is InquiryKind {
-  return typeof v === "string" && v in INQUIRY_KINDS;
+  return typeof v === "string" && Object.prototype.hasOwnProperty.call(INQUIRY_KINDS, v);
+}
+
+/** Reads an inquiry type from a link or the database. Old "promotion" links and inquiries count as general ones. */
+export function toInquiryKind(v: unknown, fallback: InquiryKind): InquiryKind {
+  if (isInquiryKind(v)) return v;
+  return v === "promotion" ? "general" : fallback;
 }

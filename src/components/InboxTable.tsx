@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { INQUIRY_KINDS, INQUIRY_ORDER, type InquiryKind } from "@/lib/site";
+import { INQUIRY_KINDS, INQUIRY_ORDER, toInquiryKind, type InquiryKind } from "@/lib/site";
 import { fmtDate, safeUrl } from "@/lib/format";
 import { getBrowserClient } from "@/lib/supabase/client";
 import type { Inquiry } from "@/lib/types";
@@ -10,9 +10,11 @@ import { ConfirmButton } from "./ConfirmButton";
 export function InboxTable({ items }: { items: Inquiry[] }) {
   const router = useRouter();
   const [filter, setFilter] = useState<"all" | InquiryKind>("all");
-  const counts: Record<string, number> = { all: items.length, promotion: 0, consulting: 0, general: 0 };
-  items.forEach((x) => (counts[x.type] = (counts[x.type] || 0) + 1));
-  const rows = items.filter((x) => filter === "all" || x.type === filter);
+  // Older "promotion" inquiries are filed with general ones.
+  const all = items.map((x) => ({ ...x, kind: toInquiryKind(x.type, "general") }));
+  const counts: Record<string, number> = { all: all.length };
+  all.forEach((x) => (counts[x.kind] = (counts[x.kind] || 0) + 1));
+  const rows = all.filter((x) => filter === "all" || x.kind === filter);
 
   return (
     <div className="inbox">
@@ -53,7 +55,7 @@ export function InboxTable({ items }: { items: Inquiry[] }) {
                   <tr key={x.id}>
                     <td>{fmtDate(x.created_at)}</td>
                     <td>
-                      <span className={`tag ${x.type}`}>{INQUIRY_KINDS[x.type]?.short ?? "General"}</span>
+                      <span className={`tag ${x.kind}`}>{INQUIRY_KINDS[x.kind].short}</span>
                     </td>
                     <td>
                       {x.name}

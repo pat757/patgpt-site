@@ -52,7 +52,7 @@ export default function AboutPage() {
             <h3>
               Hands-on consulting <span aria-hidden="true">↗</span>
             </h3>
-            <p>Prompt systems, tool audits and automation for teams that want it done properly.</p>
+            <p>An AI audit of how your business runs, then AI automation systems built for you, done properly.</p>
           </Link>
         </div>
       </div>

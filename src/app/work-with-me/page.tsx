@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
-import { isInquiryKind } from "@/lib/site";
+import { toInquiryKind } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Work with me",
-  description: "Promotion and partnerships, AI consulting, or a general question. Get in touch with Pat from Pat Automates.",
+  description:
+    "AI audits and AI automation systems for your business, plus promotion, partnerships and general inquiries. Get in touch with Pat from Pat Automates.",
   alternates: { canonical: "/work-with-me" },
 };
 
 export default async function WorkWithMePage({ searchParams }: { searchParams: Promise<{ type?: string | string[] }> }) {
   const { type } = await searchParams;
   const t = Array.isArray(type) ? type[0] : type;
-  const initialKind = isInquiryKind(t) ? t : "promotion";
+  const initialKind = toInquiryKind(t, "consulting");
   return (
     <section className="view" aria-labelledby="contact-h">
       <div className="wrap" style={{ maxWidth: 880 }}>

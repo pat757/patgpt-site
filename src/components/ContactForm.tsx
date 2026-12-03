@@ -1,6 +1,6 @@
 "use client";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
-import { BUDGETS, INQUIRY_KINDS, INQUIRY_ORDER, SITE, type InquiryKind } from "@/lib/site";
+import { INQUIRY_KINDS, INQUIRY_ORDER, SITE, type InquiryKind } from "@/lib/site";
 import { sendInquiry, type InquiryState } from "@/app/work-with-me/actions";
 
 export function ContactForm({ initialKind }: { initialKind: InquiryKind }) {
@@ -35,8 +35,8 @@ export function ContactForm({ initialKind }: { initialKind: InquiryKind }) {
           Let&apos;s work together
         </h1>
         <p className="muted" style={{ marginTop: 18, fontSize: "1.06rem" }}>
-          Want your product in front of people who actually use AI, AI set up in your business, or just have a question?
-          Pick what fits and I&apos;ll get back to you within two working days.
+          Want an AI audit and AI automation systems built for your business, a promotion or partnership, or just have a
+          question? Pick what fits and I&apos;ll get back to you within two working days.
         </p>
         <div className="kinds" role="radiogroup" aria-label="What's this about?" onKeyDown={onKeys}>
           {INQUIRY_ORDER.map((k) => {
@@ -103,28 +103,19 @@ export function ContactForm({ initialKind }: { initialKind: InquiryKind }) {
             <input id="iEmail" name="email" type="email" required maxLength={120} autoComplete="email" />
           </div>
         </div>
-        {kind !== "general" && (
+        {/* One wrapper either way, so the company name someone typed survives switching type. */}
+        <div className={kind === "general" ? "row2" : undefined}>
           <div className="field">
             <label htmlFor="iBiz">{K.biz}</label>
-            <input id="iBiz" name="business" maxLength={120} autoComplete="organization" required={kind === "promotion"} />
+            <input id="iBiz" name="business" maxLength={120} autoComplete="organization" />
           </div>
-        )}
-        {kind === "promotion" && (
-          <div className="row2">
+          {kind === "general" && (
             <div className="field">
-              <label htmlFor="iProduct">Product or website</label>
+              <label htmlFor="iProduct">Website or product (optional)</label>
               <input id="iProduct" name="product" type="url" maxLength={300} placeholder="https://" />
             </div>
-            <div className="field">
-              <label htmlFor="iBudget">Budget (USD)</label>
-              <select id="iBudget" name="budget" defaultValue="Not sure yet">
-                {BUDGETS.map((b) => (
-                  <option key={b}>{b}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
         <div className="field">
           <label htmlFor="iMsg">{K.msg}</label>
           <textarea id="iMsg" name="message" required maxLength={2000} />

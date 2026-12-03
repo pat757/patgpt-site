@@ -1,6 +1,6 @@
 # Pat Automates — patautomates.com
 
-Pat's AI hub: prompt and tool breakdowns (with copyable prompt boxes and PDF previews), an About page, and a Work with me page for promotion, consulting and general inquiries. Built with **Next.js 16**, **Supabase** (database, file storage, admin sign-in) and hosted on **Vercel**.
+Pat's AI hub: prompt and tool breakdowns (with copyable prompt boxes and PDF previews), an About page, and a Work with me page for AI consulting, plus promotion, partnerships and general inquiries. Built with **Next.js 16**, **Supabase** (database, file storage, admin sign-in) and hosted on **Vercel**.
 
 - **Visitors** read breakdowns, copy prompts, see screenshots and photos (tap to enlarge), view and download PDFs, and send inquiries. The site follows each visitor's light/dark device setting, and the moon/sun button lets them switch.
 - **You** (signed in as `pat@patautomates.com`) publish, edit and delete breakdowns, add images anywhere in a post, attach or remove PDFs, and read your inquiry inbox at **/admin**.
@@ -87,11 +87,12 @@ patautomates.com is registered with **Squarespace Domains**, and Squarespace hol
   - **Files:** drag in PDFs or other files (up to 6 per post, 20 MB each). PDFs show inside the post with a page viewer.
 - **Change a published post:** open it and click **Edit post** (or **Edit** in the list on the home page). You can change the title, summary, text and images. Images you take out are deleted when you save.
 - **Add a PDF to an existing post:** open the post and use **+ Attach PDF**.
-- **Inquiries:** they appear in the inbox at `/admin`, labelled Promotion, Consulting or General. Reply by clicking the sender's email.
+- **Inquiries:** they appear in the inbox at `/admin`, labelled Consulting or Promotion & general (older Promotion inquiries are filed under Promotion & general). Reply by clicking the sender's email.
 - **Links you can share:**
-  - `https://patautomates.com/work-with-me?type=promotion` opens the form with Promotion selected (`?type=consulting` and `?type=general` work too).
+  - `https://patautomates.com/work-with-me` opens the form with AI consulting selected (`?type=consulting` does the same).
+  - `https://patautomates.com/work-with-me?type=general` selects Promotion, partnerships and general inquiries. Old `?type=promotion` links land there too.
   - `https://patautomates.com/contact` redirects to Work with me.
-- **Edit text, links or socials:** most site-wide details (email, social links, inquiry options, budget ranges) live in [`src/lib/site.ts`](src/lib/site.ts). Commit a change on GitHub and Vercel redeploys automatically.
+- **Edit text, links or socials:** most site-wide details (email, social links, inquiry options) live in [`src/lib/site.ts`](src/lib/site.ts). Commit a change on GitHub and Vercel redeploys automatically.
 
 ## Changing the admin email
 

@@ -11,7 +11,7 @@ web
 Two audiences, equally important, and they feed each other:
 
 - **Followers and AI users.** They mostly arrive from a Pat Automates reel on Instagram or TikTok. They want to grab the prompt they just saw, understand why it works, and adapt it to their own setup. Most of them will be on a phone.
-- **Brands and clients.** Companies weighing Pat for promotion and partnership deals (sponsored breakdowns, short videos, tool reviews) or for AI consulting (prompt libraries, tool audits, workflow automation, 1:1 coaching). The breakdowns and the audience behind them are what make the case to them.
+- **Brands and clients.** Businesses weighing Pat for AI consulting (an AI audit, then AI automation systems built for them, plus prompt libraries and 1:1 coaching), or brands after promotion and partnership deals (sponsored breakdowns, short videos, tool reviews). The breakdowns and the audience behind them are what make the case to them.
 
 There is also one admin: Pat, who publishes, edits and deletes breakdowns and reads the inquiry inbox at `/admin`.
 
@@ -23,7 +23,7 @@ The site is doing its job when all three happen:
 
 1. Visitors find and copy the prompt they came for.
 2. Visitors follow Pat on Instagram and TikTok.
-3. Promotion and consulting inquiries come in through Work with me.
+3. Consulting inquiries (first), then promotion, partnership and general ones, come in through Work with me.
 
 ## Positioning
 
@@ -34,7 +34,7 @@ No hype. Everything is something Pat actually uses, written up the way he'd want
 - Visitors mostly come from short-form video and are on phones; the site follows the device's light/dark setting, and a moon/sun button switches it.
 - Breakdowns carry copyable prompt boxes, inline images and screenshots (tap to enlarge), and PDFs to view or download.
 - Breakdown categories: Claude, ChatGPT, Gemini, Grok, AI Tools, Local AI, Other.
-- Inquiry types: Promotion and partnerships, AI consulting, General inquiry. Each has a budget picker: Not sure yet, Under $500, $500 to $2,000, $2,000 to $5,000, $5,000+.
+- Inquiry types: AI consulting (listed first and selected by default), then one combined Promotion, partnerships and general inquiries option. No budget picker.
 - Pat publishes through a rich editor at `/admin`, signing in with an email link as `pat@patautomates.com`.
 
 ## Capabilities and Constraints

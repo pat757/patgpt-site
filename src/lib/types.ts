@@ -1,4 +1,3 @@
-import type { InquiryKind } from "./site";
 
 export type StoredFile = {
   path: string; // path inside the storage bucket
@@ -22,7 +21,8 @@ export type Breakdown = {
 
 export type Inquiry = {
   id: string;
-  type: InquiryKind;
+  /** Usually an InquiryKind, but older rows may hold a retired type such as "promotion" (read it with toInquiryKind). */
+  type: string;
   name: string;
   email: string;
   business: string | null;

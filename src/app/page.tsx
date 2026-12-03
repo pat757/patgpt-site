@@ -9,14 +9,14 @@ import pat from "../../public/pat.jpg";
 
 const OFFERS = [
   {
-    kind: "promotion",
-    title: INQUIRY_KINDS.promotion.label,
-    text: "Sponsored breakdowns, short videos and honest tool tests. I only promote tools I'd actually use.",
-  },
-  {
     kind: "consulting",
     title: INQUIRY_KINDS.consulting.label,
-    text: "Prompt libraries for your team, tool audits, workflow automation and 1:1 coaching.",
+    text: "An AI audit of how your business runs, then AI automation systems built and set up for you. Plus prompt libraries and 1:1 coaching.",
+  },
+  {
+    kind: "general",
+    title: INQUIRY_KINDS.general.label,
+    text: "Sponsored posts, honest tool tests, collabs, press, or just a question. I only promote tools I'd actually use.",
   },
 ] as const;
 
